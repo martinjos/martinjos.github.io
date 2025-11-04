@@ -1,0 +1,19 @@
+on: [push]
+jobs:
+  fetch-from-github-io:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Create branch
+        run: |
+          git config user.name 'Martin Sidaway'
+          git config user.email '2389068+martinjos@users.noreply.github.com'
+          git checkout ceeab68
+          git checkout -b main
+      - name: Log
+        run: git log --format=fuller --decorate
+      - name: Push
+        run: git push origin main
